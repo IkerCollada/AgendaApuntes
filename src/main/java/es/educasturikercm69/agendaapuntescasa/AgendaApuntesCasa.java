@@ -32,7 +32,7 @@ public class AgendaApuntesCasa {
         contactos.add(new Contacto("Marta", "666666999", "marta@hotmail.com", LocalDate.parse("2009-11-27")));
     }
     
-    
+    //prueba de sincronización
     
     
     
