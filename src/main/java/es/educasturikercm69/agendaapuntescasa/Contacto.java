@@ -15,12 +15,14 @@ public class Contacto {
     private String numero;
     private String email;
     private LocalDate fechaNac;
+    private String grupo;
 
-    public Contacto(String nombre, String numero, String email, LocalDate fechaNac) {
+    public Contacto(String nombre, String numero, String email, LocalDate fechaNac, String grupo) {
         this.nombre = nombre;
         this.numero = numero;
         this.email = email;
         this.fechaNac = fechaNac;
+        this.grupo = grupo;
     }
 
     public String getNombre() {
@@ -54,9 +56,16 @@ public class Contacto {
     public void setFechaNac(LocalDate fechaNac) {
         this.fechaNac = fechaNac;
     }
+    public String getGrupo() {
+        return grupo;
+    }
+
+    public void setGrupo(String grupo) {
+        this.grupo = grupo;
+    }
 
     @Override
     public String toString() {
-        return nombre + " - " + numero + " - " + email + " - " + fechaNac;
+        return nombre + " - " + numero + " - " + email + " - " + fechaNac + " - " + grupo;
     }
 }
