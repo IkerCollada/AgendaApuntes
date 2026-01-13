@@ -22,7 +22,7 @@ public class AgendaApuntesCasa {
         cargaDatos();
        //ejercicio2();
        //ejercicio3();
-       ejercicio4()
+       ejercicio4();
     }
     
     public static void menu(){
