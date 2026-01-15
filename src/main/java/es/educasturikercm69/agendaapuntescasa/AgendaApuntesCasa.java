@@ -22,7 +22,8 @@ public class AgendaApuntesCasa {
         cargaDatos();
        //ejercicio2();
        //ejercicio3();
-       ejercicio4();
+       //ejercicio4();
+       ejercicio5();
     }
     
     public static void menu(){
@@ -134,6 +135,9 @@ public class AgendaApuntesCasa {
                 System.out.println(c);
             }
         }
+        //TRANSFORMADO EN PROGRAMACIÓN FUNCIONAL (CÓDIGO DE UNA SOLA LÍNEA):
+        System.out.println("\n\n\nGrupo de contactos a listar, pero esta vez en programación funcional:");
+        contactos.stream().filter(c->c.getGrupo().equalsIgnoreCase(grupo)).forEach(c->System.out.println(c));
     }
     
     public static void ejercicio3(){
@@ -141,20 +145,64 @@ public class AgendaApuntesCasa {
         for (Contacto c : contactos) {
             if (hoy.getDayOfMonth() == c.getFechaNac().getDayOfMonth() && 
                     hoy.getDayOfYear() == c.getFechaNac().getDayOfYear()) {
-                System.out.println(c);
+                System.out.println(c.getNombre() + " cumple años hoy.");
             }
         }
-        //SIN TERMINAR.
-        
-        
+    //PASADO A PROGRAMACIÓN FUNCIONAL:
+        System.out.println("\n\nCumpleaños, pero esta vez en programación funcional");
+        contactos.stream().filter(c->c.getFechaNac().getMonthValue() == hoy.getMonthValue() &&
+                c.getFechaNac().getDayOfYear() == hoy.getDayOfYear()).forEach(c-> System.out.println(c.getNombre() + " cumple años hoy."));
     }
     
     public static void ejercicio4(){
         //Se muestra por pantalla el total de grupos.
+        int totalFam = 0;
+        int totalEst = 0;
+        int totalOcio = 0;
+        int totalDeporte = 0;
+        int totalInter = 0;
         for (Contacto c : contactos) {
+            if (c.getGrupo().equalsIgnoreCase("Familia")) {
+                totalFam++;
+            }
             
+            if (c.getGrupo().equalsIgnoreCase("Estudios")) {
+                totalEst++;
+            }
+            
+            if (c.getGrupo().equalsIgnoreCase("Ocio")) {
+                totalOcio++;
+            }
+            
+            if (c.getGrupo().equalsIgnoreCase("Deporte")) {
+                totalDeporte++;
+            }
+            
+            if (c.getGrupo().equalsIgnoreCase("Internet")) {
+                totalInter++;
+            }
         }
+        System.out.println("Familia: " + totalFam);
+        System.out.println("Estudios: " + totalEst);
+        System.out.println("Ocio: " + totalOcio);
+        System.out.println("Deporte: " + totalDeporte);
+        System.out.println("Internet: " + totalInter);
     }
+    
+     public static void ejercicio5(){
+         //Se solicita un grupo por teclado y ese grupo queda totalmente eliminado
+         System.out.println("Solicite un grupo para eliminar: ");
+         String grupo = sc.next();
+         int pos = 0;
+         for (Contacto c : contactos) {
+             if (c.getGrupo().equalsIgnoreCase(grupo)) {
+                 contactos.remove(pos);
+             }
+             pos++;
+         }
+         System.out.println("Contactos del grupo " + grupo + "eliminados. Comprobando el listado...");
+         contactos.stream().forEach(c->System.out.println(c));
+     } //este ejercicio da problemas. Hay que corregirlo.
 //</editor-fold>
     public static int buscaContacto(String numero){
         int p = -1;
@@ -168,9 +216,9 @@ public class AgendaApuntesCasa {
         return p;
     }
     public static void cargaDatos() {
-        contactos.add(new Contacto("Ana", "666666000", "ana@hotmail.com ", LocalDate.parse("2000-12-18"), "Familia"));
-        contactos.add(new Contacto("Pepe", "666666111", "pepe@hotmail.com", LocalDate.parse("2001-12-18"), "Familia"));
-        contactos.add(new Contacto("Eva", "666666222", "eva@hotmail.com ", LocalDate.parse("2002-12-18"), "Familia"));
+        contactos.add(new Contacto("Ana", "666666000", "ana@hotmail.com ", LocalDate.parse("2000-01-15"), "Familia"));
+        contactos.add(new Contacto("Pepe", "666666111", "pepe@hotmail.com", LocalDate.parse("2001-01-15"), "Familia"));
+        contactos.add(new Contacto("Eva", "666666222", "eva@hotmail.com ", LocalDate.parse("2002-01-15"), "Familia"));
         contactos.add(new Contacto("Julia", "666666333", "julia@hotmail.com", LocalDate.parse("2000-11-27"), "Estudios"));
         contactos.add(new Contacto("Luis", "666666444", "luis@hotmail.com", LocalDate.parse("2004-04-04"), "Estudios"));
         contactos.add(new Contacto("Bea", "666666555", "bea@hotmail.com ", LocalDate.parse("2005-12-18"), "Ocio"));
